@@ -1,5 +1,6 @@
 NAME = ft_malcolm
 CC = cc
+PYTHON = python3
 CFLAGS = -Wall -Wextra -Werror -std=c99
 OBJ = src/main.o
 
@@ -17,4 +18,7 @@ fclean: clean
 re: fclean
 	$(MAKE) all
 
-.PHONY: all clean fclean re
+test: $(NAME)
+	$(PYTHON) tests/test_cli.py ./$(NAME)
+
+.PHONY: all clean fclean re test

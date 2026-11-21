@@ -66,6 +66,13 @@ format only.
 
 `.gitignore` keeps the generated executable and object files out of Git.
 
+### Running the tests
+
+Run `make test` with Python 3 installed. The tests check argument counts,
+IPv4 and MAC formats, matching and nonmatching Ethernet frames, every
+truncated frame length, and missing files. They use temporary local files
+and require no network access or root privileges.
+
 ## Deutsch
 
 ARP ordnet auf einem lokalen Ethernet-Netz IPv4-Adressen MAC-Adressen zu.
@@ -131,3 +138,11 @@ zum Absender passen und ob dieser per Broadcast nach der Quell-IP fragt.
 Die Quell-MAC wird nur auf ihr Format geprüft.
 
 `.gitignore` hält die erzeugte Programmdatei und Objektdateien aus Git heraus.
+
+### Tests ausführen
+
+Führe mit installiertem Python 3 den Befehl `make test` aus. Die Tests
+prüfen die Anzahl der Argumente, IPv4- und MAC-Formate, passende und
+abweichende Ethernet-Frames, jede Länge eines abgeschnittenen Frames
+und fehlende Dateien. Sie verwenden temporäre lokale Dateien und
+benötigen weder Netzwerkzugriff noch Root-Rechte.
