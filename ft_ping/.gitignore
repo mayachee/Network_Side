@@ -1,0 +1,6 @@
+/ft_ping
+/.ft_ping-mandatory
+/.ft_ping-bonus
+/src/*.o
+/.ft_ping-mandatory.tmp
+/.ft_ping-bonus.tmp

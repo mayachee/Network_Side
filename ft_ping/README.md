@@ -27,19 +27,16 @@ Only grant this capability to a binary you trust.
 
 ## Build
 
-From this directory:
+From this directory, choose the build mode:
 
-```sh
-make
-```
+| Command | Options |
+| --- | --- |
+| `make mandatory` | `-v` and `-?` |
+| `make bonus` or `make` | Mandatory and bonus flags |
 
-The executable is created as `./ft_ping`. The Makefile also provides:
-
-```sh
-make clean   # Remove object files
-make fclean  # Remove object files and the executable
-make re      # Rebuild from scratch
-```
+Both commands build `./ft_ping` from the same source tree. Run one target at
+a time to select the version you want to use. The Makefile also supports
+`clean`, `fclean`, and `re`.
 
 ## Usage
 

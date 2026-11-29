@@ -5,6 +5,7 @@ static void print_help(const char *program)
 	printf("Usage: %s [options] <host>\n", program);
 	printf("  -v              show ICMP error messages\n");
 	printf("  -?              show this help message\n");
+#ifndef FT_PING_MANDATORY
 	printf("  -f              flood mode\n");
 	printf("  -l count        send count packets before waiting\n");
 	printf("  -n              numeric output\n");
@@ -15,8 +16,10 @@ static void print_help(const char *program)
 	printf("  -s size         ICMP payload size in bytes\n");
 	printf("  -T ttl          set IPv4 time-to-live\n");
 	printf("  --ip-timestamp  request an IPv4 timestamp option\n");
+#endif
 }
 
+#ifndef FT_PING_MANDATORY
 static int parse_unsigned(const char *text, unsigned int minimum,
 	unsigned int maximum, unsigned int *value)
 {
@@ -40,7 +43,7 @@ static int parse_double(const char *text, double *value)
 	errno = 0;
 	parsed = strtod(text, &end);
 	if (text[0] == '\0' || *end != '\0' || errno == ERANGE
-		|| parsed <= 0.0)
+		|| !isfinite(parsed) || parsed <= 0.0 || parsed > UINT_MAX)
 		return -1;
 	*value = parsed;
 	return 0;
@@ -89,9 +92,13 @@ static int option_value(int argc, char **argv, int *index,
 	return 0;
 }
 
+#endif
+
 int parse_args(int argc, char **argv, struct s_ping_options *options)
 {
+#ifndef FT_PING_MANDATORY
 	const char *value;
+#endif
 	int index;
 
 	options->packet_size = FT_PING_DATA_SIZE;
@@ -108,6 +115,12 @@ int parse_args(int argc, char **argv, struct s_ping_options *options)
 	{
 		if (strcmp(argv[index], "-v") == 0)
 			options->verbose = 1;
+		else if (strcmp(argv[index], "-?") == 0)
+		{
+			print_help(argv[0]);
+			return 1;
+		}
+#ifndef FT_PING_MANDATORY
 		else if (strcmp(argv[index], "-f") == 0)
 			options->flood = 1;
 		else if (strcmp(argv[index], "-n") == 0)
@@ -116,11 +129,6 @@ int parse_args(int argc, char **argv, struct s_ping_options *options)
 			options->bypass_route = 1;
 		else if (strcmp(argv[index], "--ip-timestamp") == 0)
 			options->ip_timestamp = 1;
-		else if (strcmp(argv[index], "-?") == 0)
-		{
-			print_help(argv[0]);
-			return 1;
-		}
 		else if (strcmp(argv[index], "-l") == 0
 			|| strcmp(argv[index], "-w") == 0
 			|| strcmp(argv[index], "-W") == 0
@@ -155,6 +163,7 @@ int parse_args(int argc, char **argv, struct s_ping_options *options)
 				&& parse_pattern(value, options) != 0)
 				goto invalid_value;
 		}
+#endif
 		else
 		{
 			fprintf(stderr, "%s: unknown option: %s\n", argv[0], argv[index]);
@@ -169,7 +178,9 @@ int parse_args(int argc, char **argv, struct s_ping_options *options)
 	}
 	options->target = argv[index];
 	return 0;
+#ifndef FT_PING_MANDATORY
 invalid_value:
 	fprintf(stderr, "%s: invalid value for %s\n", argv[0], argv[index - 1]);
 	return -1;
+#endif
 }
