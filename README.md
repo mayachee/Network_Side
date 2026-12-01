@@ -1,5 +1,7 @@
 # Internetprotokollfamilie
 
+Network Interface Card (NIC)
+loopback address
 ### Technischer Ablauf
 
 1. Die Argumente und Optionen werden geprüft.
